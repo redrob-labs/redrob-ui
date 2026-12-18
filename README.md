@@ -109,7 +109,7 @@ over as literals:
 
 ```
 @redrob-labs/ui/tokens.json        423 tokens, both themes, with the chain each one resolved through
-@redrob-labs/ui/native/redrob_tokens.h    89 colours × 2 themes, 0xAARRGGBB for SkColor
+@redrob-labs/ui/native/redrob_tokens.h    282 colours × 2 themes, 0xAARRGGBB for SkColor
 @redrob-labs/ui/native/RedrobTokens.kt    the same, as Kotlin Longs
 ```
 

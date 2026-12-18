@@ -105,7 +105,7 @@ import '@redrob-labs/ui/styles.css';
 
 ```
 @redrob-labs/ui/tokens.json        토큰 423개, 두 테마, 각 토큰이 지나온 사슬까지
-@redrob-labs/ui/native/redrob_tokens.h    색 89개 × 두 테마, SkColor용 0xAARRGGBB
+@redrob-labs/ui/native/redrob_tokens.h    색 282개 × 두 테마, SkColor용 0xAARRGGBB
 @redrob-labs/ui/native/RedrobTokens.kt    같은 값, Kotlin Long
 ```
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+The Redrob Chat design system (the Figma file "Redrob Chat Design System": its Color and Size collections and its text and effect styles) as tokens. Everything is additive: no existing token, class or component changes, and parity remains byte-identical for every delivery case.
+
+### Added
+- **`--chat-ds-*` colours, light and dark** (59): `bg-canvas`; `surface-*` (glass, card, popover, control, tint, selected, raised, tray, tray-empty, modal, need, disabled, danger-hover); `text-*` (primary to disabled, inverse, danger); `border-*` (glass, line, divider, dashed, incognito); `accent-*` (primary, hover, tint, line, current); `type-*` for the file, skill, site, output and urgent glyphs and their tiles; `shadow-1..3`; `button-*`; `tooltip-*`; `tag-*`. Prefixed `--chat-ds-` because the Chat app already names its own `--chat-*` layout variables.
+- **Size** (16): `--chat-ds-radius-*` (panel 24, card 20, popover 16, control 10, full), `--chat-ds-font-*` (title 26, card 15, body 14, caption 12), `--chat-ds-line-body` 22 and `--chat-ds-space-4..24`.
+- **Elevation and glass**: `--chat-ds-elevation-1`, `-2`, `-2-hover`, `-2-highlight`, `-3`, on the themed `--chat-ds-shadow-*` colours, and `--chat-ds-blur-glass` (30px, for `backdrop-filter: blur(...)`).
+- **Text styles** (Pretendard): `--chat-ds-typo-title` (with `--chat-ds-typo-title-tracking`), `-card-title`, `-input`, `-body`, `-body-strong`, `-sub`, `-sub-strong`, `-label`, `-caption`.
+- Text styles are `--chat-ds-typo-*`, not `--chat-ds-text-*`, which are the ink colours (`--chat-ds-text-body` is a colour).
+- `tokens.json` and the native headers carry all 91 (423 tokens in all).
+
+### Notes
+- The file's components (Composer, Tray, Doc Panel, Menu Row, Modal and about 60 more) are not added: this repository's components are transcribed from a delivery reference bundle, and the Chat components have none yet.
+- The file's "Legacy" collections are the existing palette and are left as they are.
+
 ## 1.8.0
 
 The 2026 app icons: the group icon, the launch seven and, new, Redrob Film, Shape, CAD and Canvas. Until now the library carried no product icons at all - the reference previews point at `/_blob/` files that are not in the repository. Everything is additive; the reference bundle is unchanged and parity remains byte-identical for every delivery case.

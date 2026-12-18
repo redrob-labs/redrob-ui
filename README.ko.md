@@ -80,7 +80,7 @@ React 컴포넌트는 세 층 중 맨 위 한 층입니다. React를 못 돌리�
 | --- | --- | --- |
 | `@redrob-labs/ui` | 타입 붙은 컴포넌트 133개 | Next·Electron 렌더러: 웹사이트, 콘솔, 챗, 오피스 |
 | `tokens.css` + `styles.css` + `fonts/` | 클래스 블록 149개, 셀렉터 1,239개, React 없음 | Vue, Solid, 크로미움 WebUI, 순수 HTML |
-| `tokens.json` + `native/*` | 리터럴로 해석된 토큰 332개 | C++ 창 크롬, 안드로이드, iOS |
+| `tokens.json` + `native/*` | 리터럴로 해석된 토큰 423개 | C++ 창 크롬, 안드로이드, iOS |
 
 ### CSS만 — Vue, Solid, 크로미움 WebUI, 순수 HTML
 
@@ -104,8 +104,8 @@ import '@redrob-labs/ui/styles.css';
 둘 다 그것을 읽지 못합니다. 그래서 `var()` 사슬을 여기서 테마별로 풀어 리터럴로 넘깁니다.
 
 ```
-@redrob-labs/ui/tokens.json        토큰 332개, 두 테마, 각 토큰이 지나온 사슬까지
-@redrob-labs/ui/native/redrob_tokens.h    색 89개 × 두 테마, SkColor용 0xAARRGGBB
+@redrob-labs/ui/tokens.json        토큰 423개, 두 테마, 각 토큰이 지나온 사슬까지
+@redrob-labs/ui/native/redrob_tokens.h    색 282개 × 두 테마, SkColor용 0xAARRGGBB
 @redrob-labs/ui/native/RedrobTokens.kt    같은 값, Kotlin Long
 ```
 
@@ -130,8 +130,9 @@ React Native는 `div`와 CSS 클래스가 아니라 네이티브 뷰로 그립�
 거기서는 쓸 수 없고, 토큰 층만 쓸 수 있습니다. WebView 안이나 PWA로 만든 모바일 앱은 세 층을 그대로
 다 씁니다.
 
-토큰 332개 중 29개는 안에 `var()`가 남은 CSS `font` 축약형입니다. 텍스트 스타일은 모두
-`600 21px/28px var(--font-sans)` 꼴이고, 값 전체가 별칭일 때만 더 따라갈 수 있습니다. `tokens.json`에
+토큰 423개 중 43개는 안에 `var()`가 남아 있습니다. 38개는 CSS `font` 축약형이고(텍스트 스타일은 모두
+`600 21px/28px var(--font-sans)` 꼴), 5개는 테마별 그림자 색을 쓰는 Redrob Chat 그림자입니다. 값 전체가
+별칭일 때만 더 따라갈 수 있습니다. `tokens.json`에
 `containsVar`로 표시해 뒀습니다. 색은 하나도 여기 없으므로 네이티브 헤더는 영향받지 않습니다.
 
 **힌디는 폰트가 연결돼 있지 않고, 이 구멍은 배포물 쪽 것을 그대로 옮긴 결과입니다.** 디자인 시스템

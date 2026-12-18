@@ -83,7 +83,7 @@ that cannot run React can still be the same product visually.
 | --- | --- | --- |
 | `@redrob-labs/ui` | 133 typed components | Next and Electron renderers: the sites, console, chat, Office |
 | `tokens.css` + `styles.css` + `fonts/` | 149 class blocks, 1,239 selectors, no React | Vue, Solid, Chromium WebUI, plain HTML |
-| `tokens.json` + `native/*` | 332 tokens resolved to literals | C++ window chrome, Android, iOS |
+| `tokens.json` + `native/*` | 423 tokens resolved to literals | C++ window chrome, Android, iOS |
 
 ### CSS only — Vue, Solid, Chromium WebUI, plain HTML
 
@@ -108,7 +108,7 @@ app in Kotlin; neither can read it. So the `var()` chains are resolved here, per
 over as literals:
 
 ```
-@redrob-labs/ui/tokens.json        332 tokens, both themes, with the chain each one resolved through
+@redrob-labs/ui/tokens.json        423 tokens, both themes, with the chain each one resolved through
 @redrob-labs/ui/native/redrob_tokens.h    89 colours × 2 themes, 0xAARRGGBB for SkColor
 @redrob-labs/ui/native/RedrobTokens.kt    the same, as Kotlin Longs
 ```
@@ -134,9 +134,10 @@ React Native renders to native views, not to `div` and CSS classes, so neither t
 stylesheets apply there — only the token layer does. A mobile app inside a WebView or as a PWA uses
 all three layers unchanged.
 
-Of the 332 tokens, 29 are CSS `font` shorthands that still contain a `var()` — every text style is
-`600 21px/28px var(--font-sans)`, and only a whole-value alias can be followed further. They are
-flagged `containsVar` in `tokens.json`. No colour is among them, so the native headers are unaffected.
+Of the 423 tokens, 43 still contain a `var()`: 38 CSS `font` shorthands — every text style is
+`600 21px/28px var(--font-sans)` — and the 5 Redrob Chat elevation shadows, which name their themed
+shadow colour. Only a whole-value alias can be followed further. They are flagged `containsVar` in
+`tokens.json`. No colour is among them, so the native headers are unaffected.
 
 **Hindi has no font wired, and that gap is the delivery's, reproduced faithfully.** The design
 system's typography spec names `--font-sans-hi` and prescribes a full Hindi type scale — `hi-display-1`
